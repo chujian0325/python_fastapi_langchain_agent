@@ -6,6 +6,7 @@ from app.core.config import settings
 from app.core.logging import get_logger
 from langgraph.graph.state import CompiledStateGraph
 
+from app.agents.tools import query_candidate_products
 logger = get_logger(__name__)
 
 
@@ -31,7 +32,7 @@ def init_insurance_agent(checkpointer: AsyncPostgresSaver)->CompiledStateGraph:
     # 2.创建Agent，绑定model、tools、checkpointer
     agent = create_agent(
         model=model,
-        tools=[],
+        tools=[query_candidate_products],
         system_prompt=SYSTEM_PROMPT,
         checkpointer=checkpointer,
     )
